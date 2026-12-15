@@ -1,971 +1,784 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <title>Sajjad Ali - Software Engineer</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="images/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-    <link rel="stylesheet" type="text/css" href="css/font-family.min.css" />
-    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css" />
-    <link rel="stylesheet" type="text/css" href="css/jquery.animatedheadline.css" />
-    <link rel="stylesheet" type="text/css" href="css/materialize.min.css" />
-    <link rel="stylesheet" type="text/css" href="css/style.min.css" />
-    <link rel="stylesheet" type="text/css" href="css/skins/yellow.min.css" />
-    <script src="js/modernizr.custom.min.js"></script>
-    <script src="js/experiance-calculator.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sajjad Ali — Senior Full Stack Engineer</title>
+<meta name="description" content="Sajjad Ali — Senior Full Stack Engineer with 8+ years building, modernizing and scaling enterprise web applications with Vue.js, Nuxt, React, Node.js and TypeScript.">
+<meta property="og:title" content="Sajjad Ali — Senior Full Stack Engineer">
+<meta property="og:description" content="8+ years building, modernizing and scaling enterprise web apps. Vue.js · Nuxt · React · Node.js · TypeScript.">
+<meta property="og:image" content="assets/sajjad.webp">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preload" href="assets/vendor/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Syne';font-style:normal;font-weight:600;font-display:swap;src:url(assets/vendor/fonts/syne-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url(assets/vendor/fonts/syne-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url(assets/vendor/fonts/syne-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(assets/vendor/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(assets/vendor/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/vendor/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+:root{
+  --bg:#09090b;--bg2:#0f0f12;--card:#121216;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+  --fg:#f4f4f5;--mute:#8b8b96;--dim:#55555e;--acc:#d4ff3a;--acc2:#7c5cff;
+  --display:'Syne',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:22px;--pad:clamp(16px,3vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--acc);color:#000}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+
+/* grain + glow */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+.glow{position:fixed;width:60vmax;height:60vmax;left:0;top:0;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(124,92,255,.16),rgba(212,255,58,.05) 40%,transparent 65%);transform:translate(-50%,-50%);filter:blur(20px)}
+
+/* preloader */
+.loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad)}
+.loader-top{display:flex;justify-content:space-between;color:var(--mute)}
+.loader-name{font-family:var(--display);font-weight:800;font-size:clamp(48px,11vw,190px);line-height:.85;letter-spacing:-.04em;overflow:hidden}
+.loader-name span{display:inline-block;transform:translateY(110%)}
+.loader-bottom{display:flex;justify-content:space-between;align-items:flex-end}
+.loader-count{font-family:var(--display);font-weight:700;font-size:clamp(60px,12vw,200px);line-height:.8;color:var(--acc)}
+.loader-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+.loader-panel{position:fixed;inset:0;z-index:199;background:var(--acc);transform:translateY(100%)}
+
+/* cursor */
+.cursor,.cursor-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:150;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor{width:42px;height:42px;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s;mix-blend-mode:difference}
+.cursor span{font-family:var(--mono);font-size:11px;color:#000;opacity:0;transition:opacity .2s;text-transform:uppercase;letter-spacing:.08em}
+.cursor.hover{width:70px;height:70px;background:#fff;border-color:#fff}
+.cursor.view{width:96px;height:96px;background:var(--acc);border-color:var(--acc);mix-blend-mode:normal}
+.cursor.view span{opacity:1}
+.cursor-dot{width:5px;height:5px;background:var(--acc)}
+@media (hover:none){.cursor,.cursor-dot{display:none}}
+@media (hover:hover){body,a,button{cursor:none}}
+
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0);z-index:120}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px var(--pad);display:flex;align-items:center;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.nav.hide{transform:translateY(-110%)}
+.nav-inner{display:flex;align-items:center;gap:6px;background:rgba(18,18,22,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:100px;padding:6px}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block;box-shadow:0 0 16px var(--acc)}
+.nav-link{position:relative;padding:9px 16px;border-radius:100px;font-size:14px;color:var(--mute);overflow:hidden;display:inline-flex}
+.nav-link:hover{color:var(--fg)}
+.roll{display:inline-flex;flex-direction:column;height:1.5em;overflow:hidden;line-height:1.5}
+.roll b{font-weight:500;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+a:hover .roll b{transform:translateY(-100%)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:100px;background:var(--acc);color:#000;font-weight:500;font-size:14px;position:relative;overflow:hidden;will-change:transform}
+.btn .arrow{width:18px;height:18px;transition:transform .4s}
+.btn:hover .arrow{transform:rotate(-45deg)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.nav-links{display:flex}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* bento */
+.bento{display:grid;gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.4vw,34px);overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(212,255,58,.10),transparent 45%)}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;opacity:0;transition:opacity .4s;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(212,255,58,.6),transparent 50%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card:hover::before,.card:hover::after{opacity:1}
+.tag{display:flex;justify-content:space-between;align-items:center;color:var(--dim);margin-bottom:18px}
+.tag em{font-style:normal;color:var(--mute)}
+
+/* hero */
+.hero{padding-top:110px;padding-bottom:14px;position:relative;z-index:1}
+.hero .bento{grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(0,auto)}
+.c-concept{grid-column:span 8;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
+.c-id{grid-column:span 4;grid-row:span 2;padding:0;min-height:560px}
+.c-stat{grid-column:span 3}
+.c-stack{grid-column:span 6}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line2);border-radius:100px;font-size:13px;color:var(--fg);width:max-content}
+.status i{width:8px;height:8px;border-radius:50%;background:#3ddc84;position:relative}
+.status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3ddc84;animation:ping 1.6s infinite}
+@keyframes ping{to{transform:scale(3);opacity:0}}
+.h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,7.2vw,124px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase;margin:28px 0}
+.h1 .line{display:block;overflow:hidden;padding-bottom:.04em}
+.h1 .line>span{display:inline-block}
+.h1 .acc{color:var(--acc)}
+.h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero-foot p{max-width:440px;color:var(--mute);font-size:17px}
+.hero-foot p b{color:var(--fg);font-weight:500}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.id-img{position:absolute;inset:0;overflow:hidden}
+.id-img img{width:100%;height:120%;object-fit:cover;object-position:center 20%;filter:grayscale(1) contrast(1.05);transition:filter .8s;transform:scale(1.15)}
+.c-id:hover .id-img img{filter:grayscale(0)}
+.id-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,.2) 0%,transparent 30%,rgba(9,9,11,.95) 88%)}
+.id-meta{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2.4vw,30px);z-index:2}
+.id-meta .tag{position:absolute;top:-470px;left:clamp(20px,2.4vw,30px);right:clamp(20px,2.4vw,30px)}
+.id-name{font-family:var(--display);font-weight:800;font-size:clamp(30px,3vw,46px);letter-spacing:-.03em;line-height:1}
+.id-role{color:var(--acc);margin:8px 0 18px}
+.socials{display:flex;gap:8px;flex-wrap:wrap}
+.soc{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;background:rgba(9,9,11,.5);backdrop-filter:blur(8px);transition:background .3s,color .3s,border-color .3s}
+.soc:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+.soc svg{width:17px;height:17px}
+.num{font-family:var(--display);font-weight:800;font-size:clamp(54px,5.6vw,92px);line-height:.9;letter-spacing:-.04em}
+.num sup{font-size:.45em;color:var(--acc);vertical-align:top;margin-left:2px}
+.stat-l{color:var(--mute);font-size:14px;margin-top:10px}
+.stack-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border:1px solid var(--line2);border-radius:100px;font-size:13.5px;color:var(--fg);transition:all .3s;background:rgba(255,255,255,.02)}
+.chip:hover{background:var(--acc);color:#000;border-color:var(--acc);transform:translateY(-2px)}
+
+/* marquee */
+.marquee{position:relative;z-index:1;padding:56px 0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:70px}
+.mq-track{display:flex;width:max-content;gap:0}
+.mq-item{font-family:var(--display);font-weight:800;font-size:clamp(44px,7vw,110px);letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;padding-right:40px;line-height:1}
+.mq-item:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--line2)}
+.mq-item svg{width:.5em;height:.5em;margin-left:40px;color:var(--acc);flex:none}
+.mq2 .mq-item{font-size:clamp(22px,3vw,40px);color:var(--mute);-webkit-text-stroke:0}
+.mq2{margin-top:18px}
+
+/* section heads */
+section{position:relative;z-index:1}
+.sec{padding:140px 0 0}
+.sec-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:56px}
+.sec-label{color:var(--acc);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.sec-label::before{content:"";width:34px;height:1px;background:var(--acc)}
+.h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,96px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase}
+.h2 .out{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.sec-head p{max-width:360px;color:var(--mute)}
+.sec-head>div{min-width:0}.c-concept,.about-txt{min-width:0}
+.split-line{display:block;overflow:hidden}
+.split-line>span{display:inline-block}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.about-txt{grid-column:span 8;font-family:var(--display);font-weight:600;font-size:clamp(26px,3.1vw,48px);line-height:1.12;letter-spacing:-.02em}
+.about-txt .w{opacity:.14;transition:none}
+.about-txt .hl{color:var(--acc)}
+.about-side{grid-column:span 4;display:flex;flex-direction:column;gap:14px}
+.mini{display:flex;flex-direction:column;gap:6px}
+.mini h4{font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.mini p{color:var(--mute);font-size:15px}
+.mini .ico{width:44px;height:44px;border-radius:14px;background:rgba(212,255,58,.1);color:var(--acc);display:grid;place-items:center;margin-bottom:10px}
+.mini .ico svg{width:22px;height:22px}
+
+/* experience */
+.exp{display:grid;grid-template-columns:4fr 8fr;gap:40px}
+.exp-side{position:sticky;top:120px;align-self:start}
+.exp-years{font-family:var(--display);font-weight:800;font-size:clamp(90px,13vw,220px);line-height:.8;letter-spacing:-.06em;color:var(--acc)}
+.exp-side p{color:var(--mute);max-width:320px;margin-top:20px}
+.timeline{position:relative;padding-left:44px}
+.tl-line{position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl-fill{position:absolute;left:8px;top:8px;width:1px;height:calc(100% - 16px);background:linear-gradient(var(--acc),var(--acc2));transform-origin:top;transform:scaleY(0)}
+.job{position:relative;margin-bottom:22px}
+.job::before{content:"";position:absolute;left:-42px;top:38px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);box-shadow:0 0 0 6px var(--bg)}
+.job-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.job h3{font-family:var(--display);font-size:clamp(24px,2.4vw,36px);letter-spacing:-.03em;line-height:1.05}
+.job .co{color:var(--acc);font-weight:500;margin-top:6px}
+.job .when{color:var(--mute)}
+.job ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.job li{position:relative;padding-left:22px;color:#c4c4cc;font-size:15.5px}
+.job li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:1px;background:var(--acc)}
+.job li b{color:var(--fg);font-weight:500}
+.job .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.job .chips span{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:100px;border:1px solid var(--line);color:var(--mute)}
+.job-feat{border-color:rgba(212,255,58,.25)}
+.badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:var(--acc);color:#000;margin-left:10px;vertical-align:middle}
+
+/* mastery */
+.mastery{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.m-card{grid-column:span 2;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;will-change:transform}
+.m-card.wide{grid-column:span 3}
+.m-card h3{font-family:var(--display);font-size:clamp(26px,2.4vw,38px);letter-spacing:-.03em;line-height:1}
+.m-card .big{position:absolute;right:-10px;bottom:-40px;font-family:var(--display);font-weight:800;font-size:200px;line-height:1;color:rgba(255,255,255,.025);pointer-events:none;letter-spacing:-.06em}
+.m-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.m-list span{font-size:13.5px;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+
+/* projects horizontal */
+.work{padding-top:140px}
+.hz{position:relative;overflow:hidden}
+.hz-track{display:flex;gap:18px;padding:0 var(--pad);width:max-content;will-change:transform}
+.proj{width:min(560px,78vw);flex:none;position:relative}
+.proj-media{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10.5;background:var(--card);border:1px solid var(--line)}
+.proj-media img{width:118%;height:100%;object-fit:cover;max-width:none;transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .6s;filter:grayscale(.6) brightness(.8)}
+.proj:hover .proj-media img{transform:scale(1.06);filter:none}
+.proj-idx{position:absolute;top:16px;left:16px;z-index:2;font-family:var(--mono);font-size:12px;background:rgba(9,9,11,.7);backdrop-filter:blur(8px);padding:6px 12px;border-radius:100px;border:1px solid var(--line2)}
+.proj-info{padding:22px 4px 0;display:flex;justify-content:space-between;gap:20px}
+.proj h3{font-family:var(--display);font-size:clamp(26px,2.4vw,36px);letter-spacing:-.03em;line-height:1}
+.proj p{color:var(--mute);font-size:15px;margin-top:10px;max-width:400px}
+.proj .meta{color:var(--dim);text-align:right;white-space:nowrap}
+.proj .stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.proj .stack span{font-family:var(--mono);font-size:11px;color:var(--acc);border:1px solid rgba(212,255,58,.25);padding:4px 10px;border-radius:100px}
+.proj-end{width:min(420px,70vw);flex:none;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-left:20px}
+.proj-end h3{font-family:var(--display);font-weight:800;font-size:clamp(40px,4vw,64px);line-height:.92;letter-spacing:-.04em;text-transform:uppercase}
+
+/* oss + achievements */
+.duo{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.oss{grid-column:span 7}
+.ach{grid-column:span 5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);position:relative}
+.row:last-child{border-bottom:0}
+.row h4{font-family:var(--display);font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;transition:transform .5s cubic-bezier(.2,.8,.2,1),color .3s}
+.row p{color:var(--mute);font-size:14.5px;margin-top:4px}
+.row .go{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:all .4s}
+.row .go svg{width:18px;height:18px;transition:transform .4s}
+a.row:hover h4{transform:translateX(10px);color:var(--acc)}
+a.row:hover .go{background:var(--acc);color:#000;border-color:var(--acc)}
+a.row:hover .go svg{transform:rotate(-45deg)}
+.yr{font-family:var(--mono);font-size:12px;color:var(--acc)}
+.ach .row{align-items:flex-start;justify-content:flex-start}
+.ach .row .yr{width:70px;flex:none;padding-top:6px}
+
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.edu h4{font-family:var(--display);font-size:22px;letter-spacing:-.02em;line-height:1.15;margin-top:8px}
+.edu p{color:var(--mute);font-size:14.5px;margin-top:6px}
+
+/* contact */
+.contact{padding:170px 0 0;text-align:center;overflow:hidden}
+.contact .sec-label{justify-content:center}
+.contact .sec-label::after{content:"";width:34px;height:1px;background:var(--acc)}
+.mega{font-family:var(--display);font-weight:800;font-size:clamp(60px,14vw,250px);line-height:.82;letter-spacing:-.06em;text-transform:uppercase}
+.mega .line{display:block;overflow:hidden}
+.mega .line>span{display:inline-block}
+.mega .out{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.mail{display:inline-flex;align-items:center;gap:18px;margin-top:56px;font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,44px);letter-spacing:-.02em;padding:20px 40px;border-radius:100px;border:1px solid var(--line2);position:relative;overflow:hidden;will-change:transform}
+.mail::before{content:"";position:absolute;inset:0;background:var(--acc);transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1);border-radius:inherit;z-index:-1}
+.mail:hover{color:#000}
+.mail:hover::before{transform:translateY(0)}
+.mail{isolation:isolate}
+.contact-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+footer{margin-top:140px;border-top:1px solid var(--line);padding:30px 0;position:relative;z-index:1}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute)}
+.foot a:hover{color:var(--acc)}
+.clock{color:var(--fg)}
+
+/* responsive */
+@media(max-width:1100px){
+  .c-concept{grid-column:span 12;min-height:auto}
+  .c-id{grid-column:span 6;min-height:520px}
+  .c-stat{grid-column:span 3}
+  .c-stack{grid-column:span 12}
+  .hero .bento{grid-template-columns:repeat(12,1fr)}
+  .exp{grid-template-columns:1fr}
+  .exp-side{position:relative;top:0}
+  .about-txt,.about-side{grid-column:span 12}
+  .about-side{flex-direction:row;flex-wrap:wrap}.about-side .card{flex:1 1 260px}
+  .m-card,.m-card.wide{grid-column:span 3}
+  .oss,.ach{grid-column:span 12}
+}
+@media(max-width:700px){
+  .hero{padding-top:90px}
+  .c-id{grid-column:span 12;min-height:480px}
+  .c-stat{grid-column:span 6}
+  .m-card,.m-card.wide{grid-column:span 6;min-height:auto}
+  .sec-head{grid-template-columns:1fr}
+  .edu{grid-template-columns:1fr}
+  .timeline{padding-left:30px}.job::before{left:-28px}
+  .proj-info{flex-direction:column}.proj .meta{text-align:left}
+  .sec{padding-top:100px}
+}
+@media(max-width:900px){
+  .hz-track{flex-direction:column;width:auto}
+  .proj,.proj-end{width:100%}
+  .proj-end{padding:20px 0}
+}
+.measuring .line>span,.measuring .split-line>span{transform:none!important}
+.h1,.h2,.mega{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
+</style>
 </head>
+<body>
 
-<body class="dark">
-    <div id="loader-wrapper">
-        <div id="loader"></div>
-        <div class="loader-section section-left"></div>
-        <div class="loader-section section-right"></div>
-    </div>
-    <div class="wrapper">
-        <div class="main-picture woman hide-on-med-and-down"> </div>
-        <div id="bl-main" class="bl-main">
-            <section class="topleft">
-                <div class="bl-box row valign-wrapper">
-                    <div class="row valign-wrapper mb-0">
-                        <div class="title-heading">
-                            <div class="selector uppercase" id="selector">
-                                <h3 class="ah-headline p-none m-none"> <span class="font-weight-400">Hi There !
-                                        I'm</span> <span class="my-name">Sajjad Ali</span> <span
-                                        class="ah-words-wrapper"> <b class="is-visible">Software Development
-                                            Engineer</b> <b>Javascript Developer</b> <b>Traveler</b> </span> </h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section>
-                <div class="bl-box valign-wrapper">
-                    <div class="page-title center-align">
-                        <h2 class="center-align"> <span data-hover="About">About </span> <span data-hover="Me">Me</span>
-                        </h2>
-                    </div>
-                </div>
-                <div class="bl-content">
-                    <div class="container page-title custom-page-title">
-                        <h4 class="center-align"> <span>About</span> <span>Me</span> </h4>
-                    </div>
-                    <div class="container infos">
-                        <div class="divider center-align"> <span class="outer-line"></span> <span class="fa fa-vcard"
-                                aria-hidden="true"></span> <span class="outer-line"></span> </div>
-                        <div class="row">
-                            <div class="col s12 m4 profile-picture show-on-medium-and-down section-padding"> <img
-                                    src="images/my-pic.jpg" class="responsive-img my-picture" alt="My Photo"> </div>
-                            <div class="col s12 m8 l12 xl12 personal-info section-padding">
-                                <h6><i class="fa fa-user"></i> Programmer, Thinker, Creative Dev</h6>
-                                <div class="col m12 l12 xl9 p-none mrgb-25">
-                                    <p class="second-font">A highly competent JS professional with a proven track record
-                                        of delivering expertise to organizations. Eager to be challenged in order to
-                                        grow and improve my skills. Passionate to provide my technical-skills to other
-                                        people and organizations. I have strong technical and interpersonal skills,
-                                        enabling me to interact with a wide range of professionals. </p>
-                                </div>
-                                <div class="col s12 m12 l6 p-none">
-                                    <ul class="second-font list-1">
-                                        <li><span class="font-weight-700">Nationality: </span>Pakistani</li>
-                                        <li><span class="font-weight-700">Hobbies: </span>Cricket, Gym, Travelling</li>
-                                    </ul>
-                                </div>
-                                <div class="col s12 m12 l6 p-none">
-                                    <ul class="second-font list-2">
-                                        <li><span class="font-weight-700">Spoken Languages: </span>English, Urdu</li>
-                                        <li><span class="font-weight-700">Freelance: </span>Available</li>
-                                    </ul>
-                                </div><a
-                                    href="https://drive.google.com/uc?export=download&id=1wB_JI1Vx56jAXToX4qZYtFi8j-NsgMME"
-                                    class="btn capitalize font-weight-700"> Download Resume <i
-                                        class="fa fa-file-pdf-o"></i> </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="resume-container">
-                        <div class="container">
-                            <div class="valign-wrapper row">
-                                <div class="resume-list col l4 section-padding">
-                                    <div class="resume-list-item is-active" data-index="0" id="resume-list-item-0">
-                                        <div class="resume-list-item-inner">
-                                            <h6 class="resume-list-item-title"><i class="fa fa-briefcase"></i> <span
-                                                    class="font-weight-700">Experience</span> </h6>
-                                        </div>
-                                    </div>
-                                    <div class="resume-list-item" data-index="1" id="resume-list-item-1">
-                                        <div class="resume-list-item-inner">
-                                            <h6 class="resume-list-item-title"><i class="fa fa-graduation-cap"></i>
-                                                <span class="font-weight-700">Education</span> </h6>
-                                        </div>
-                                    </div>
-                                    <div class="resume-list-item" data-index="2" id="resume-list-item-2">
-                                        <div class="resume-list-item-inner">
-                                            <h6 class="resume-list-item-title"><i class="fa fa-star"></i> <span
-                                                    class="font-weight-700">Skills</span> </h6>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col s12 m12 l8 resume-cards-container section-padding">
-                                    <div class="resume-cards">
-                                        <div class="resume-card resume-card-0" data-index="0">
-                                            <div class="resume-card-header">
-                                                <div class="resume-card-name"><i class="fa fa-briefcase"></i> Experience
-                                                </div>
-                                            </div>
-                                            <div class="resume-card-body experience">
-                                                <div class="resume-card-body-container second-font">
-                                                    <div class="resume-content">
-                                                        <h6><span>Software Development Engineer - UPWORK</span></h6>
-                                                        <span class="date"><i class="fa fa-calendar-o"></i> March 2021 -
-                                                            Present</span>
-                                                        <p> <strong>Responsibilities:</strong> <br>- Implementing new
-                                                            features in Vue.js. <br>- Migrating the PHP widgets into
-                                                            Vue.js. <br>- Handling the Releases of Both PHP and Vue.js
-                                                            Projects. <br>- I Keep an eye on channels related to my team
-                                                            for quick answers. </p>
-                                                    </div>
-                                                    <div class="resume-content">
-                                                        <h6><span>Software Development Engineer - VROOZI</span></h6>
-                                                        <span class="date"><i class="fa fa-calendar-o"></i> July 2018 -
-                                                            March 2021</span>
-                                                        <p> <strong>Responsibilities:</strong> <br>- Implementing new
-                                                            features using JS frameworks. <br>- Building and deploying
-                                                            code using Rundeck/Jenkins. <br>- Upgraded Angular.js to
-                                                            Angular 9. <br>- Build Progressive Web App. </p>
-                                                    </div><span class="separator"></span>
-                                                    <div class="resume-content">
-                                                        <h6><span>Software Development Engineer - OneByte LLC</span>
-                                                        </h6> <span class="date"><i class="fa fa-calendar-o"></i> April
-                                                            2017 - June 2018</span>
-                                                        <p> <strong>Responsibilities:</strong> <br>- Made Websites &
-                                                            Webapp using multiple JS Frameworks. <br>- Wrote APIs for
-                                                            Native Mobile Applications. <br>- Used MongoDB & MySql as a
-                                                            source of storing Information. <br>- Used Digital Ocean
-                                                            Droplets as lambda services. <br>- Integrated Firebase for
-                                                            Real-Time push notifications. <br>- Integrated Socket.io for
-                                                            Real-Time updates on websites. </p>
-                                                    </div><span class="separator"></span>
-                                                    <div class="resume-content">
-                                                        <h6><span>Software Development Engineer - Abacus
-                                                                Consulting</span></h6> <span class="date"><i
-                                                                class="fa fa-calendar-o"></i> September 2016 - March
-                                                            2017</span>
-                                                        <p> <strong>Responsibilities:</strong> <br>- Worked on PHP, Java
-                                                            & Python to implement new features. <br>- Wrote Sentiment
-                                                            Analysis Algorithm for feedbacks. <br>- Implemented Part of
-                                                            Speech Tagger in Java. </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="resume-card resume-card-1" data-index="1">
-                                            <div class="resume-card-header">
-                                                <div class="resume-card-name"><i class="fa fa-graduation-cap"></i>
-                                                    Education</div>
-                                            </div>
-                                            <div class="resume-card-body education">
-                                                <div class="resume-card-body-container second-font">
-                                                    <div class="resume-content">
-                                                        <h6><span>Bachelor of Sciences in Computer Science (BSCS)</span>
-                                                        </h6> <span class=""><i class="fa fa-university"
-                                                                aria-hidden="true"></i> Government College University,
-                                                            Lahore</span><br><span class="date"><i
-                                                                class="fa fa-calendar-o"></i> 2013 - 2017</span>
-                                                        <p></p>
-                                                    </div><span class="separator"></span>
-                                                    <div class="resume-content">
-                                                        <h6><span>Intermediate in Computer Science (ICS)</span></h6>
-                                                        <span class=""><i class="fa fa-university"
-                                                                aria-hidden="true"></i> Civil Lines College,
-                                                            Lahore</span><br><span class="date"><i
-                                                                class="fa fa-calendar-o"></i> 2011 - 2013</span>
-                                                        <p></p>
-                                                    </div><span class="separator"></span>
-                                                    <div class="resume-content">
-                                                        <h6><span>Matriculation (Computer Science)</span></h6> <span
-                                                            class=""><i class="fa fa-university" aria-hidden="true"></i>
-                                                            Don Bosco High School, Lahore</span><br><span
-                                                            class="date"><i class="fa fa-calendar-o"></i> 2000 -
-                                                            2011</span>
-                                                        <p></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="resume-card resume-card-2" data-index="2">
-                                            <div class="resume-card-header">
-                                                <div class="resume-card-name"><i class="fa fa-star"></i> Skills</div>
-                                            </div>
-                                            <div class="resume-card-body skills">
-                                                <div class="resume-card-body-container second-font">
-                                                    <div class="row">
-                                                        <div class="col s6">
-                                                            <div class="resume-content">
-                                                                <h6>Javascript</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Angular</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Angular.js</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>React.js</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Node.js</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Express.js</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Sequelize</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Mongoose</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Socket.io</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Firebase</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col s6">
-                                                            <div class="resume-content">
-                                                                <h6>HTML 5</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>CSS</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-o"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>SASS</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Less</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>JIRA</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-o"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Rundeck</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Jenkins</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-half-empty"></i> <i
-                                                                        class="fa fa-star-o"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Bitbucket</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Github</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                            <div class="resume-content">
-                                                                <h6>Unity 3D</h6>
-                                                                <p> <i class="fa fa-star"></i> <i
-                                                                        class="fa fa-star"></i> <i
-                                                                        class="fa fa-star-o"></i> <i
-                                                                        class="fa fa-star-o"></i> <i
-                                                                        class="fa fa-star-o"></i> </p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="container page-title custom-page-title">
-                        <h4 class="center-align"> <span>Get</span> <span>In Touch</span> </h4>
-                    </div>
-                    <div class="container">
-                        <div class="divider center-align"> <span class="outer-line"></span> <span
-                                class="fa fa-envelope-open" aria-hidden="true"></span> <span class="outer-line"></span>
-                        </div>
-                        <div class="row">
-                            <div class="row contact section-padding">
-                                <div class="col s12 m12 l5 xl12 leftside">
-                                    <h6 class="font-weight-700">Phone</h6> <span class="font-weight-400 second-font"><i
-                                            class="fa fa-phone"></i> (+92) 324-4405112</span>
-                                    <h6 class="font-weight-700">Email</h6> <span class="font-weight-400 second-font"><i
-                                            class="fa fa-envelope"></i> Sajjad.ali5112@gmail.com</span>
-                                    <h6 class="font-weight-700">Skype</h6> <span class="font-weight-400 second-font"><i
-                                            class="fa fa-skype"></i> Sajjad734</span>
-                                    <h6 class="font-weight-700">Social Profiles</h6>
-                                    <div class="social">
-                                        <ul class="list-inline social social-intro center-align p-none">
-                                            <li class="facebook"><a target="_blank"
-                                                    href="https://www.facebook.com/isajjadali5112"><i
-                                                        class="fa fa-facebook"></i></a></li>
-                                            <li class="twitter"><a target="_blank"
-                                                    href="https://twitter.com/isajjadali"><i
-                                                        class="fa fa-twitter"></i></a></li>
-                                            <li class="github"><a target="_blank"
-                                                    href="https://github.com/isajjadali"><i
-                                                        class="fa fa-github"></i></a></li>
-                                            <li class="linkedin"><a target="_blank"
-                                                    href="https://www.linkedin.com/in/iamsajjadali/"><i
-                                                        class="fa fa-linkedin"></i></a></li>
-                                            <li class="instagram"><a target="_blank"
-                                                    href="https://www.instagram.com/im_sajjadali/"><i
-                                                        class="fa fa-instagram"></i></a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="container badges">
-                        <div class="row">
-                            <div class="col s12 m6 l6 center-align">
-                                <h3> <i class="fa fa-laptop"></i> <span class="font-weight-900">
-                                        <script>getExperience('2017-06-01')</script>
-                                    </span> </h3>
-                                <h6 class="font-weight-700">Professional Experience</h6>
-                            </div>
-                            <div class="col s12 m6 l6 center-align">
-                                <h3> <i class="fa fa-laptop"></i> <span class="font-weight-900">
-                                        <script>getExperience('2016-08-01')</script>
-                                    </span> </h3>
-                                <h6 class="font-weight-700">Total Experience <span class="before-graduation">(Including
-                                        Before Graduation)</span></h6>
-                            </div>
-                        </div>
-                    </div>
-                </div><img alt="close" src="images/close-button.png" class="bl-icon-close" />
-            </section>
-            <section id="bl-work-section">
-                <div class="bl-box valign-wrapper">
-                    <div class="page-title center-align">
-                        <h2 class="center-align"> <span data-hover="projects">projects</span> </h2>
-                    </div>
-                </div>
-                <div class="bl-content">
-                    <div class="container page-title center-align">
-                        <h4 class="center-align"> <span data-hover="projects">projects</span> </h4>
-                    </div>
-                    <div class="container">
-                        <div class="divider center-align"> <span class="outer-line"></span> <span class="fa fa-suitcase"
-                                aria-hidden="true"></span> <span class="outer-line"></span> </div>
-                        <div class="row center-align da-thumbs" id="bl-work-items">
-                            <div class="col s12 m6 l6 xl4" data-panel="panel-1"> <a href="#"> <img
-                                        class="responsive-img" src="images/projects/kuks.png" alt="Kuks" />
-                                    <div class="valign-wrapper"><span class="font-weight-700 ">Kuks</span> </div>
-                                </a> </div>
-                            <div class="col s12 m6 l6 xl4" data-panel="panel-2"> <a href="#"> <img
-                                        class="responsive-img" src="images/projects/mrscan.jpg" alt="MR Scan" />
-                                    <div class="valign-wrapper"><span class="font-weight-700 ">MR Scan</span> </div>
-                                </a> </div>
-                            <div class="col s12 m6 l6 xl4" data-panel="panel-3"> <a href="#"> <img
-                                        class="responsive-img" src="images/projects/gharpar.jpg" alt="GharPar" />
-                                    <div class="valign-wrapper"><span class="font-weight-700 ">GharPar</span> </div>
-                                </a> </div>
-                            <div class="col s12 m6 l6 xl4" data-panel="panel-4"> <a href="#"> <img
-                                        class="responsive-img" src="images/projects/adqore.jpg" alt="adqore" />
-                                    <div class="valign-wrapper"><span class="font-weight-700 ">Adqore</span> </div>
-                                </a> </div>
-                            <div class="col s12 m6 l6 xl4" data-panel="panel-5"> <a href="#"> <img
-                                        class="responsive-img" src="images/projects/packages.jpg" alt="Packages Mall" />
-                                    <div class="valign-wrapper"><span class="font-weight-700 ">Packages Mall</span>
-                                    </div>
-                                </a> </div>
-                            <div class="col s12 m6 l6 xl4" data-panel="panel-6"> <a href="#"> <img
-                                        class="responsive-img" src="images/projects/vots.jpg"
-                                        alt="Virtual Order Taking System For Restaurant (FYP)" />
-                                    <div class="valign-wrapper"><span class="font-weight-700 ">Virtual Order Taking
-                                            System For Restaurant (FYP)</span></div>
-                                </a> </div>
-                            <div class="col s12 m6 l6 xl4" data-panel="panel-7"> <a href="#"> <img
-                                        class="responsive-img" src="images/projects/chatbot.png" alt="ChatBot" />
-                                    <div class="valign-wrapper"><span class="font-weight-700 ">ChatBot</span> </div>
-                                </a> </div>
-                        </div>
-                    </div>
-                </div><img alt="close" src="images/close-button.png" class="bl-icon-close" />
-            </section>
-            <section>
-                <div class="bl-box valign-wrapper">
-                    <div class="page-title center-align">
-                        <h2 class="center-align"> <span data-hover="Achievements">Achievements </span> </h2>
-                    </div>
-                </div>
-                <div class="bl-content">
-                    <div class="container page-title center-align">
-                        <h4 class="center-align"> <span>Achievements </span> </h4>
-                    </div>
-                    <div class="container">
-                        <div class="divider center-align"> <span class="outer-line"></span> <span class="fa fa-trophy"
-                                aria-hidden="true"></span> <span class="outer-line"></span> </div>
-                        <div class="row">
-                            <div class="col s12 m8 l12 xl12 personal-info section-padding">
-                                <h6 class="achievements-heading">Second Position in Hackathon of VROOZI - <span
-                                        class="white-color">2021</span></h6>
-                                <div class="col m12 l12 xl9 p-none mrgb-25">
-                                    <p class="second-font">Made a live grid view system for documents and provide
-                                        searching within the documents, with the help of <a
-                                            href="https://playwright.dev/">Playwright Module</a> </p>
-                                </div>
-                            </div>
-                            <div class="col s12 m8 l12 xl12 personal-info section-padding">
-                                <h6 class="achievements-heading">Progressive Webapp of VROOZI - <span
-                                        class="white-color">2020</span></h6>
-                                <div class="col m12 l12 xl9 p-none mrgb-25">
-                                    <p class="second-font">Made a Progressive Webapp for VROOZI Application in Hackathon
-                                        Event.</p>
-                                </div>
-                            </div>
-                            <div class="col s12 m8 l12 xl12 personal-info section-padding">
-                                <h6 class="achievements-heading">Integration of Kraken.js in VROOZI - <span
-                                        class="white-color">2019</span></h6>
-                                <div class="col m12 l12 xl9 p-none mrgb-25">
-                                    <p class="second-font">Improved the VROOZI's Node.js Project structure by
-                                        integrating Kraken.js.</p>
-                                </div>
-                            </div>
-                            <div class="col s12 m8 l12 xl12 personal-info section-padding">
-                                <h6 class="achievements-heading"> Upgrading Angular.js into Angular 8 in VROOZI - <span
-                                        class="white-color">2019</span></h6>
-                                <div class="col m12 l12 xl9 p-none mrgb-25">
-                                    <p class="second-font">Upgrading the VROOZI's Angular.js components into Angular 8.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col s12 m8 l12 xl12 personal-info section-padding">
-                                <h6 class="achievements-heading"> GharPar - <span class="white-color">(2017 –
-                                        2018)</span></h6>
-                                <div class="col m12 l12 xl9 p-none mrgb-25">
-                                    <p class="second-font">Worked as a lead developer on Gharpar, which is recently
-                                        appreciated by <strong>Facebook VP</strong> as a female-led tech startup from
-                                        Pakistan. <br><strong><a target="_blank"
-                                                href="https://drive.google.com/open?id=10C1vsw9oxMJSFZMpgtN-3Io-hjhCUgUF">Related
-                                                Post</a></strong> </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="container page-title center-align">
-                        <h4 class="center-align"> <span>Open Source </span> <span>Contributions </span> </h4>
-                    </div>
-                    <div class="container">
-                        <div class="divider center-align"> <span class="outer-line"></span> <span class="fa fa-modx"
-                                aria-hidden="true"></span> <span class="outer-line"></span> </div>
-                        <div class="row">
-                            <div class="col s12 m8 l12 xl12 section-padding">
-                                <div class="col m12 l12 xl9 p-none mrgb-25">
-                                    <p class="second-font">Here are the few contributions I did in my professional
-                                        career for open source. </p>
-                                    <ul>
-                                        <li> <span>1. </span><strong><a target="_blank"
-                                                    href="https://www.npmjs.com/package/field-authentication-manager">Field
-                                                    Authentication Manager</a></strong> </li><br>
-                                        <li> <span>2. </span><strong><a target="_blank"
-                                                    href="https://www.npmjs.com/package/customize-response-appender">Customize
-                                                    Response Appender</a></strong> </li><br>
-                                        <li> <span>3. </span><strong><a target="_blank"
-                                                    href="https://www.npmjs.com/package/generator-varnode">Generator
-                                                    Varnode (Angular, React & Node)</a></strong> </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div><img alt="close" src="images/close-button.png" class="bl-icon-close" />
-            </section>
-            <div class="bl-panel-items" id="bl-panel-work-items">
-                <div data-panel="panel-1">
-                    <div class="row">
-                        <div class="col s12 l6 xl6 section-padding section-padding-right-none"> <img
-                                class="responsive-img" src="images/projects/kuks.png" alt="project" /> </div>
-                        <div class="col s12 l6 xl6 section-padding panel-content">
-                            <div class="panel-dialog">
-                                <div>
-                                    <div class="panel-header">
-                                        <h6> Kuks - Restaurant Discounts & Reservation | OneByte LLC</h6>
-                                        <p>Apr 2017 – June 2018</p>
-                                    </div>
-                                    <div class="panel-body">
-                                        <p class="sub-headings">Description:</p>
-                                        <p>Build a reservation and food delivery platform for restaurants and foodies.
-                                        </p>
-                                        <p>With Kuks App, users can discover new restaurants, reserve tables, order
-                                            dine-in, takeaway & home delivery instantly – anytime, anywhere.</p>
-                                        <p class="sub-headings">Responsibilities:</p>
-                                        <p>Worked on this product as a Full Stack JS Developer | MERN. </p>
-                                        <p>My key responsibilities include:</p>
-                                        <ul>
-                                            <li> Develop new user-facing features in ReactJS.</li>
-                                            <li> Develop (REST Apis ) web application server-side logic in
-                                                NodeJS/KrakenJS/Express/MySql. </li>
-                                            <li> Develop lightweight, cross-browser, single page app that talks to REST
-                                                API.</li>
-                                            <li> Translation of the UI/UX design wire frames to actual code that will
-                                                produce visual elements of the application.</li>
-                                        </ul>
-                                        <p class="sub-headings">Features:</p>
-                                        <p><strong>With Kuks App | Android | iOS, users can:</strong></p>
-                                        <ul>
-                                            <li>Instantly discover nearby restaurants</li>
-                                            <li> Reserve tables on the go</li>
-                                            <li> Order dine-in & takeaway food</li>
-                                            <li> View restaurant menus</li>
-                                            <li> Find delicious deals</li>
-                                            <li> Write and read reviews</li>
-                                            <li> Earn redeem points, discounts & exclusive foodie vouchers.</li>
-                                        </ul>
-                                        <p><strong>With Kuks CMS | Dashboard, Restaurant Admin can:</strong></p>
-                                        <ul>
-                                            <li>Add/Edit/Remove Restaurants Details.</li>
-                                            <li> Add/Edit/Remove Menu & Deals Items.</li>
-                                            <li> View Orders.</li>
-                                            <li> Assign Staff & Admins.</li>
-                                            <li> Manage Timings.</li>
-                                        </ul>
-                                        <p><strong> With Kuks CMS | Dashboard, Super Admin can:</strong></p>
-                                        <ul>
-                                            <li>Add/Edit/Remove All Restaurants Details.</li>
-                                            <li>Add/Edit/Remove Menu & Deals Items for All Restaurants.</li>
-                                            <li>View Orders for All Restaurants.</li>
-                                            <li>Assign Staff & Admins for All Restaurants.</li>
-                                            <li>Manage Timings for All Restaurants.</li>
-                                            <li>Manage Kuks App users & Send them announcements notifications. </li>
-                                        </ul>
-                                        <p class="sub-headings">Technologies:</p>
-                                        <ul>
-                                            <li>JavaScript. </li>
-                                            <li>ReactJs | Redux.</li>
-                                            <li>NodeJs/ExpressJS/krakenJS/NginX.</li>
-                                            <li>MySql/Sequelize ORM.</li>
-                                            <li>Git (Bitbucket), Webpack,Firebase.</li>
-                                            <li>Bootstrap/HTML5/CSS3 (Sass).</li>
-                                            <li>Android | iOS</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div data-panel="panel-2">
-                    <div class="row">
-                        <div class="col s12 l6 xl6 section-padding section-padding-right-none"> <img
-                                class="responsive-img" src="images/projects/mrscan.jpg" alt="project" /> </div>
-                        <div class="col s12 l6 xl6 section-padding panel-content">
-                            <div class="panel-dialog">
-                                <div>
-                                    <div class="panel-header">
-                                        <h6> Mr.Scan - Restaurant & Reservation | OneByte LLC</h6>
-                                        <p>Dec 2017 – July 2018</p>
-                                    </div>
-                                    <div class="modal-body">
-                                        <p class="sub-headings">Description:</p>
-                                        <p>Build a highly dynamic reservation and food delivery platform for restaurants
-                                            and foodies.</p>
-                                        <p>With Mr.Scan App, users can discover new restaurants, reserve tables, order
-                                            (Dine-in),(Dine-in-Pre-Order),(TakeAway) & (Home-delivery) instantly –
-                                            anytime, anywhere.</p>
-                                        <p class="sub-headings">Responsibilities:</p>
-                                        <p>Worked on this product as a Full Stack JS Developer | MEAN. </p>
-                                        <p>My key responsibilities include:</p>
-                                        <ul>
-                                            <li> Develop new user-facing features in Angular5.</li>
-                                            <li> Develop (REST Apis ) web application server-side logic in
-                                                NodeJS/KrakenJS/Express/MySql. </li>
-                                            <li> Develop lightweight, cross-browser, single page app that talks to REST
-                                                API.</li>
-                                            <li> Translation of the UI/UX design wire frames to actual code that will
-                                                produce visual elements </li>
-                                            <li>of the application.</li>
-                                        </ul>
-                                        <p class="sub-headings">Features:</p>
-                                        <p><strong>With Mr.Scan App | Android | iOS, users can:</strong></p>
-                                        <ul>
-                                            <li> Instantly discover nearby restaurants</li>
-                                            <li> Reserve tables on the go</li>
-                                            <li> Order (Dine-in),(Dine-in-re-Order),(Home-Delivery) & (Takeaway) food
-                                            </li>
-                                            <li> View restaurant menus</li>
-                                            <li> Find delicious deals</li>
-                                            <li> Write and read reviews,also with ratings</li>
-                                        </ul>
-                                        <p><strong>With Mr.Scan CMS | Dashboard, Restaurant Admin can:</strong></p>
-                                        <ul>
-                                            <li>Add/Edit/Remove Restaurants Details.</li>
-                                            <li>Add/Edit/Remove Menu Items so dynamically that can change the behavior
-                                                of App.</li>
-                                            <li>View and manipulate Orders.</li>
-                                            <li>Manage opening and closing Timings.</li>
-                                            <li>Manage (breakfast,lunch,dinner) time zone so that app can show only
-                                                those dishes in which </li>
-                                            <li>lies in that specific time zone.</li>
-                                        </ul>
-                                        <p><strong> With Mr.Scan CMS | Dashboard, Super Admin can:</strong></p>
-                                        <ul>
-                                            <li> Add/Edit/Block Any Restaurants.</li>
-                                            <li> Show Profits of every single Restaurant.</li>
-                                            <li> View Profit of per item of any Restaurant.</li>
-                                        </ul>
-                                        <p class="sub-headings">Technologies:</p>
-                                        <ul>
-                                            <li>JavaScript. </li>
-                                            <li>Angular 5/Angular-Material-Design.</li>
-                                            <li>NodeJs/ExpressJS/krakenJS.</li>
-                                            <li>MySql/Sequelize ORM.</li>
-                                            <li>Git (Bitbucket), Webpack,Firebase.</li>
-                                            <li>Bootstrap/HTML5/CSS3 (Sass).</li>
-                                            <li>React Native</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div data-panel="panel-3">
-                    <div class="row">
-                        <div class="col s12 l6 xl6 section-padding section-padding-right-none"> <img
-                                class="responsive-img" src="images/projects/gharpar.jpg" alt="project" /> </div>
-                        <div class="col s12 l6 xl6 section-padding panel-content">
-                            <div class="panel-dialog">
-                                <div>
-                                    <div class="panel-header">
-                                        <h6>GharPar</h6>
-                                        <p>Apr 2018 – Jul 2018</p>
-                                    </div>
-                                    <div class="modal-body">
-                                        <p class="sub-headings">Description:</p>
-                                        <p>Build a System to manage Jobs of Beauticians and Clients and allow them to
-                                            communicate using this platform</p>
-                                        <p class="sub-headings">Responsibilities:</p>
-                                        <p>Worked on this product as a Full Stack Developer | MEAN.</p>
-                                        <p><strong>With this system users can:</strong></p>
-                                        <ul>
-                                            <li> See all Services provided by Gharpar Team.</li>
-                                            <li> Placed Order through Mobile App, Web App or manually by calling to CSR
-                                                Team.</li>
-                                            <li> Can give reviews and rating to the beauticians on their jobs.</li>
-                                        </ul>
-                                        <p><strong> With CMS | Dashboard, Restaurant Admin can:</strong></p>
-                                        <ul>
-                                            <li> Add/Edit Services,Categories and Subcategories.</li>
-                                            <li> Add/Edit Clients and Beauticians.</li>
-                                            <li> View Orders.</li>
-                                            <li> View Reviews Against Beauticians Jobs.</li>
-                                            <li> VIew Scheduler of Beauticians.</li>
-                                            <li> Placed Order Manually against a Client.</li>
-                                            <li> Reassign Beauticians Manually.</li>
-                                        </ul>
-                                        <p class="sub-headings">Technologies:</p>
-                                        <ul>
-                                            <li> JavaScript. </li>
-                                            <li> Angular 5.</li>
-                                            <li> NodeJs/ExpressJS/krakenJS.</li>
-                                            <li> MySql/Sequelize ORM.</li>
-                                            <li> Bootstrap/HTML5/CSS3 (Sass).</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div data-panel="panel-4">
-                    <div class="row">
-                        <div class="col s12 l6 xl6 section-padding section-padding-right-none"> <img
-                                class="responsive-img" src="images/projects/adqore.jpg" alt="project" /> </div>
-                        <div class="col s12 l6 xl6 section-padding panel-content">
-                            <div class="panel-dialog">
-                                <div>
-                                    <div class="panel-header">
-                                        <h6 class="modal-title">Adqore</h6>
-                                        <p>Jan 2019 – March 2019</p>
-                                    </div>
-                                    <div class="modal-body">
-                                        <p class="sub-headings">Description:</p>
-                                        <p>Build a Platform to take control of whole the application of Advertising
-                                            Campaigns.</p>
-                                        <p class="sub-headings">Responsibilities:</p>
-                                        <p>Worked on this product as a Full Stack JS Developer | MEAN. </p>
-                                        <p>My key responsibilities include:</p>
-                                        <ul>
-                                            <li>Develop new user-facing features in Angular5.</li>
-                                            <li>Develop (REST Apis ) web application server-side logic in
-                                                NodeJS/KrakenJS/Express/MySql. </li>
-                                            <li>Develop lightweight, cross-browser, single page app that talks to REST
-                                                API.</li>
-                                            <li>Translation of the UI/UX design wire frames to actual code that will
-                                                produce visual elements of the application.</li>
-                                        </ul>
-                                        <p class="sub-headings">Features:</p>
-                                        <p><strong>With Adqore Advertiser user can:</strong></p>
-                                        <ul>
-                                            <li>Add Campaigns.</li>
-                                            <li>Manage their profile.</li>
-                                            <li>Can handle payments.</li>
-                                        </ul>
-                                        <p><strong> With Adqore User board user can:</strong></p>
-                                        <ul>
-                                            <li>See Campaigns</li>
-                                            <li>Manage their profile.</li>
-                                            <li>Add his Interest to see campaigns of his interests.</li>
-                                        </ul>
-                                        <p class="sub-headings">Technologies:</p>
-                                        <ul>
-                                            <li>JavaScript. </li>
-                                            <li>Angular 5.</li>
-                                            <li>NodeJs/ExpressJS/krakenJS.</li>
-                                            <li>MongoDb/Mongoose ORM.</li>
-                                            <li>Git (Bitbucket), Webpack,Firebase.</li>
-                                            <li>Bootstrap/HTML5/CSS3 (Sass).</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div data-panel="panel-5">
-                    <div class="row">
-                        <div class="col s12 l6 xl6 section-padding section-padding-right-none"> <img
-                                class="responsive-img" src="images/projects/packages.jpg" alt="project" /> </div>
-                        <div class="col s12 l6 xl6 section-padding panel-content">
-                            <div class="panel-dialog">
-                                <div>
-                                    <div class="panel-header">
-                                        <h6>CMS Packages Mall OneByte (LLC)</h6>
-                                        <p>Aug 2017 – Sep 2017</p>
-                                    </div>
-                                    <div class="modal-body">
-                                        <p class="sub-headings">Description:</p>
-                                        <p>Building a Platform to take control of whole the application of Packages
-                                            Mall.</p>
-                                        <p class="sub-headings">Responsibilities:</p>
-                                        <p>I worked on this product as a Full Stack Developer | MERN. My key
-                                            responsibilities include:</p>
-                                        <ul>
-                                            <li>Develop new user-facing features in Angular4.</li>
-                                            <li>Develop (REST Apis ) web application server-side logic in
-                                                NodeJS/KrakenJS/Express/MySql. </li>
-                                            <li>Develop lightweight, cross-browser, single page app that talks to REST
-                                                API.</li>
-                                            <li>Translation of the UI/UX design wire frames to actual code that will
-                                                produce visual elements of the application.</li>
-                                        </ul>
-                                        <p class="sub-headings">Features:</p>
-                                        <p>With Packages Mall App | Android | iOS, users can:</p>
-                                        <ul>
-                                            <li>Instantly discover address of shop in Mall.</li>
-                                            <li>See latest offers and events.</li>
-                                            <li>See the whole map of Mall.</li>
-                                        </ul>
-                                        <p> With Packages Mall CMS | Dashboard, Restaurant Admin can:</p>
-                                        <ul>
-                                            <li>Add/Edit/Remove Events Details.</li>
-                                            <li>Add/Edit/Remove Offers.</li>
-                                            <li>Add/Edit/Remove Maps of Mall.</li>
-                                            <li>Manage Static Pages of App.</li>
-                                        </ul>
-                                        <p class="sub-headings">Technologies:</p>
-                                        <ul>
-                                            <li>JavaScript. </li>
-                                            <li>Angular 4.</li>
-                                            <li>NodeJs/ExpressJS/krakenJS.</li>
-                                            <li>MongoDb/Mongoose ORM.</li>
-                                            <li>Git (Bitbucket), Webpack,Firebase.</li>
-                                            <li>Bootstrap/HTML5/CSS3 (Sass).</li>
-                                            <li>Android/IOS</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div data-panel="panel-6">
-                    <div class="row">
-                        <div class="col s12 l6 xl6 section-padding section-padding-right-none"> <img
-                                class="responsive-img" src="images/projects/vots.jpg" alt="project" /> </div>
-                        <div class="col s12 l6 xl6 section-padding panel-content">
-                            <div class="panel-dialog">
-                                <div>
-                                    <div class="panel-header">
-                                        <h6>Virtual Order Taking System For Restaurant (Final Year Project)</h6>
-                                        <p>Aug 2017 – Jan 2018</p>
-                                    </div>
-                                    <div class="modal-body">
-                                        <p class="sub-headings">Description:</p>
-                                        <p> Build a Virtual Restaurants System to enhance the interaction between chief
-                                            and foodies through touch devices.</p>
-                                        <p class="sub-headings">Responsibilities:</p>
-                                        <p>Worked on this product as a Full Stack JS Developer | MEAN. </p>
-                                        <p>My key responsibilities include:</p>
-                                        <ul>
-                                            <li>Develop Restaurant Kitchen View and Backed in Node.js.</li>
-                                            <li>Write Algorithms of Recommendation System of Different types.</li>
-                                            <li>Write Algorithms of Sentiment Analysis. </li>
-                                        </ul>
-                                        <p class="sub-headings">Features:</p>
-                                        <p><strong>With this system users can:</strong></p>
-                                        <ul>
-                                            <li>See all menu options of a restaurant</li>
-                                            <li>Placed Order through a specific device.</li>
-                                            <li>Can see the recommendations of top rated dishes of a restaurant.</li>
-                                            <li>Also view the recommendation of dishes which are highly order with the
-                                                one he/she selected. </li>
-                                            <li>Write and read reviews</li>
-                                        </ul>
-                                        <p><strong>With CMS | Dashboard, Restaurant Admin can:</strong></p>
-                                        <ul>
-                                            <li>Add/Edit/Remove Restaurants Details.</li>
-                                            <li>Add/Edit/Remove Menu & Deals Items.</li>
-                                            <li>View Orders.</li>
-                                            <li>View Reviews against any dish weather they are positives are negatives
-                                                from user point of view.</li>
-                                        </ul>
-                                        <p class="sub-headings">Technologies:</p>
-                                        <ul>
-                                            <li>JavaScript/PHP. </li>
-                                            <li>Angular 4/codeigniter.</li>
-                                            <li>NodeJs/ExpressJS/krakenJS.</li>
-                                            <li>MySql/Sequelize ORM.</li>
-                                            <li>Bootstrap/HTML5/CSS3 (Sass).</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div data-panel="panel-7">
-                    <div class="row">
-                        <div class="col s12 l6 xl6 section-padding section-padding-right-none"> <img
-                                class="responsive-img" src="images/projects/chatbot.png" alt="project" /> </div>
-                        <div class="col s12 l6 xl6 section-padding panel-content">
-                            <div class="panel-dialog">
-                                <div>
-                                    <div class="panel-header">
-                                        <h6> Chat-Bot</h6>
-                                        <p>Feb 2017 – Present</p>
-                                    </div>
-                                    <div class="modal-body">
-                                        <p class="sub-headings">Description:</p>
-                                        <p>We can do conversation with machine using two data-sets.</p>
-                                        <p class="sub-headings"><strong>Note:</strong> Converting it in Javascript</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <nav> <span class="control-button bl-previous-work"><i class="fa fa-angle-left"></i></span> <img
-                        alt="close" src="images/close-button.png" class="control-button bl-icon-close" /> <span
-                        class="control-button bl-next-work"><i class="fa fa-angle-right"></i></span> </nav>
-            </div>
+<div class="loader" aria-hidden="true">
+  <div class="loader-top mono"><span>Sajjad Ali</span><span>Portfolio ©2026</span></div>
+  <div class="loader-name"><span>Sajjad</span> <span>Ali.</span></div>
+  <div class="loader-bottom"><span class="mono" style="color:var(--mute)">Senior Full Stack Engineer<br>Lahore, Pakistan</span><div class="loader-count">0</div></div>
+  <div class="loader-bar"></div>
+</div>
+<div class="loader-panel"></div>
+
+<div class="cursor"><span>View</span></div><div class="cursor-dot"></div>
+<div class="grain"></div>
+<div class="glow"></div>
+<div class="progress"></div>
+
+<header class="nav">
+  <a href="#top" class="logo magnetic" data-cursor="hover"><i></i>SA.</a>
+  <nav class="nav-inner nav-links">
+    <a class="nav-link" href="#about"><span class="roll"><b>About</b><b>About</b></span></a>
+    <a class="nav-link" href="#experience"><span class="roll"><b>Experience</b><b>Experience</b></span></a>
+    <a class="nav-link" href="#stack"><span class="roll"><b>Stack</b><b>Stack</b></span></a>
+    <a class="nav-link" href="#work"><span class="roll"><b>Work</b><b>Work</b></span></a>
+    <a class="nav-link" href="#contact"><span class="roll"><b>Contact</b><b>Contact</b></span></a>
+  </nav>
+  <a href="#contact" class="btn magnetic" data-cursor="hover"><span class="roll"><b>Let's talk</b><b>Let's talk</b></span>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</header>
+
+<main id="top">
+<!-- HERO BENTO -->
+<section class="hero wrap">
+  <div class="bento">
+    <div class="card c-concept reveal-card">
+      <div>
+        <div class="tag mono"><span>01 / Concept</span><em>Full Stack · 8+ yrs</em></div>
+        <div class="status"><i></i>Open to senior roles · Remote · Hybrid · On-site</div>
+      </div>
+      <h1 class="h1" aria-label="Engineering scalable web products">
+        <span class="line"><span>Engineering</span></span>
+        <span class="line"><span class="out">Scalable</span> <span class="acc">Web</span></span>
+        <span class="line"><span>Products.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p>I build, modernize and scale <b>enterprise web applications</b> across frontend and backend — from <b>Vue/Nuxt &amp; React</b> interfaces to <b>Node.js APIs</b> and the pipelines that ship them.</p>
+        <div class="hero-cta">
+          <a href="#work" class="btn magnetic" data-cursor="hover">See my work <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://www.linkedin.com/in/iamsajjadali/" target="_blank" rel="noopener" class="btn ghost magnetic" data-cursor="hover">LinkedIn</a>
         </div>
+      </div>
     </div>
-    <script src="js/jquery-2.2.4.min.js"></script>
-    <script src="js/jquery.animatedheadline.min.js"></script>
-    <script src="js/boxlayout.min.js"></script>
-    <script src="js/materialize.min.js"></script>
-    <script src="js/jquery.hoverdir.min.js"></script>
-    <script src="js/custom.min.js"></script>
-</body>
 
+    <div class="card c-id reveal-card" data-cursor="hover">
+      <div class="id-img"><img src="assets/sajjad.webp" alt="Sajjad Ali" class="par-img"></div>
+      <div class="id-meta">
+        <div class="id-name">Sajjad Ali</div>
+        <div class="id-role mono">Senior Full Stack Engineer</div>
+        <div class="socials">
+          <a class="soc" href="https://www.linkedin.com/in/iamsajjadali/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.94c0-1.18-.02-2.7-1.64-2.7-1.65 0-1.9 1.28-1.9 2.6V21h-4z"/></svg></a>
+          <a class="soc" href="https://github.com/isajjadali" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+          <a class="soc" href="mailto:sajjad.ali5112@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          <a class="soc" href="https://www.npmjs.com/~sajjad.ali5112" target="_blank" rel="noopener" aria-label="npm"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 7h20v9H12v1.5H7.5V16H2zm1.5 7.5h3v-6h1.5v6H9v-7.5H3.5zm6 0v1.5h3v-1.5h3v-7.5h-6zm3-6H14v4.5h-1.5zm4.5-1.5v7.5h3v-6h1.5v6H22v-7.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card c-stat reveal-card"><div class="tag mono"><span>02 / Experience</span></div><div class="num"><span class="count" data-to="8">0</span><sup>+</sup></div><div class="stat-l">Years shipping production software</div></div>
+    <div class="card c-stat reveal-card"><div class="tag mono"><span>03 / Migration</span></div><div class="num"><span class="count" data-to="100">0</span><sup>+</sup></div><div class="stat-l">Components migrated Nuxt 2 → Nuxt 4</div></div>
+    <div class="card c-stat reveal-card"><div class="tag mono"><span>04 / Teams</span></div><div class="num"><span class="count" data-to="20">0</span><sup>+</sup></div><div class="stat-l">Engineers supported by my deploy automation</div></div>
+    <div class="card c-stat reveal-card"><div class="tag mono"><span>05 / Velocity</span></div><div class="num">3–<span class="count" data-to="4">0</span></div><div class="stat-l">Production releases every week</div></div>
+    <div class="card c-stack reveal-card">
+      <div class="tag mono"><span>06 / Core Stack</span><em>Frontend ↔ Backend</em></div>
+      <div class="stack-row">
+        <span class="chip">Vue.js</span><span class="chip">Nuxt</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Pinia / Vuex</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Jenkins</span><span class="chip">Playwright</span>
+      </div>
+    </div>
+    <div class="card c-stack reveal-card">
+      <div class="tag mono"><span>07 / Based in</span><em class="clock" id="clock">--:--</em></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+        <div><div class="id-name" style="font-size:clamp(28px,2.6vw,40px)">Lahore, PK</div><div class="stat-l">Open to roles in the UK, Europe &amp; worldwide — remote, hybrid or on-site.</div></div>
+        <a href="#contact" class="btn ghost magnetic" data-cursor="hover">Hire me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track mq1"></div>
+  <div class="mq-track mq2"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec wrap" id="about">
+  <div class="sec-head">
+    <div><div class="sec-label mono">08 / Philosophy</div><h2 class="h2 split"><span class="out">Built</span> to scale.</h2></div>
+    <p>Full stack by craft — I care about the whole path from database to deploy button.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-txt" id="aboutTxt">Senior Full Stack Engineer with <span class="hl">8+ years</span> of building, modernizing and scaling enterprise web applications. At Upwork I co-initiated the <span class="hl">Nuxt 2 → Nuxt 4 migration</span> of 100+ components and automated the releases that <span class="hl">20+ engineers</span> relied on every day. I also love growing people — mentoring juniors from fundamentals all the way to client delivery.</div>
+    <div class="about-side">
+      <div class="card mini reveal-card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h4>Modernization</h4><p>Large-scale framework migrations with repeatable, team-wide workflows.</p></div>
+      <div class="card mini reveal-card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m0 8v6M4.9 4.9l4.2 4.2m5.8 5.8 4.2 4.2M2 12h6m8 0h6"/></svg></div><h4>Automation</h4><p>One-click release flows, CDN updates and Slack-notified staging.</p></div>
+      <div class="card mini reveal-card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7"/></svg></div><h4>Mentorship</h4><p>Coaching juniors and providing technical consultancy to companies.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec wrap" id="experience">
+  <div class="sec-head">
+    <div><div class="sec-label mono">09 / Journey</div><h2 class="h2 split">Experience<br><span class="out">Timeline.</span></h2></div>
+    <p>Four companies, one constant: shipping reliable JavaScript at scale.</p>
+  </div>
+  <div class="exp">
+    <div class="exp-side">
+      <div class="exp-years"><span class="count" data-to="8">0</span>+</div>
+      <div class="mono" style="color:var(--mute);margin-top:10px">Years of engineering</div>
+      <p>From PHP, Java &amp; Python to a JavaScript-first full stack — Vue, Nuxt, React, Angular and Node.js.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-line"></div><div class="tl-fill"></div>
+
+      <article class="card job job-feat reveal-card">
+        <div class="job-top">
+          <div><h3>Senior Software Engineer / Senior Full Stack Engineer<span class="badge">Latest</span></h3><div class="co">Upwork · Full-time · Remote</div></div>
+          <div class="when mono">Mar 2021 — Dec 2026</div>
+        </div>
+        <ul>
+          <li><b>Co-initiated and planned the Nuxt 2 → Nuxt 4 migration</b>; defined a component-by-component workflow used by a 7–8 engineer team to migrate 100+ components.</li>
+          <li>Built the <b>first migrated component as the reference implementation</b> and created reusable Cursor (AI) skills adopted by the migration team.</li>
+          <li>Built <b>staging &amp; production deployment automation</b> — NodeGit-based CDN updates and a one-click production pull-request workflow.</li>
+          <li>Supported <b>20+ team members</b> with multiple daily staging deploys and 3–4 production releases per week, with Slack notifications when staging was ready.</li>
+          <li>Developed complex enterprise apps with Vue.js, Nuxt.js and JavaScript; moved legacy PHP modules into Vue.js interfaces.</li>
+          <li>Integrated REST APIs with backend engineers, debugged production workflows, and contributed to architecture, Jenkins pipelines and code reviews.</li>
+        </ul>
+        <div class="chips"><span>Vue.js</span><span>Nuxt 4</span><span>TypeScript</span><span>Node.js</span><span>NodeGit</span><span>Jenkins</span><span>Docker</span><span>Playwright</span></div>
+      </article>
+
+      <article class="card job reveal-card">
+        <div class="job-top">
+          <div><h3>Software Development Engineer</h3><div class="co">Vroozi · JS Full Stack Engineer</div></div>
+          <div class="when mono">Jul 2018 — Mar 2021</div>
+        </div>
+        <ul>
+          <li>Upgraded applications from <b>AngularJS to Angular 9</b> and built a <b>Progressive Web App</b>.</li>
+          <li>Implemented new features with JavaScript frameworks; integrated Kraken.js to improve the Node.js project structure.</li>
+          <li>Built and deployed code with <b>Rundeck and Jenkins</b>; won <b>2nd place</b> in the Vroozi hackathon.</li>
+        </ul>
+        <div class="chips"><span>Angular</span><span>Node.js</span><span>Kraken.js</span><span>PWA</span><span>AWS</span><span>Jenkins</span></div>
+      </article>
+
+      <article class="card job reveal-card">
+        <div class="job-top">
+          <div><h3>Software Development Engineer</h3><div class="co">OneByte LLC · JS Full Stack Engineer</div></div>
+          <div class="when mono">Apr 2017 — Jun 2018</div>
+        </div>
+        <ul>
+          <li>Developed websites and web apps across JavaScript frameworks; <b>built APIs for native mobile apps</b>.</li>
+          <li>Used <b>MongoDB and MySQL</b> for data, DigitalOcean for hosting, Firebase for push notifications and <b>Socket.io</b> for real-time updates.</li>
+          <li>Lead developer on <b>GharPar</b>, later recognised by Facebook's VP as a female-led tech startup from Pakistan.</li>
+        </ul>
+        <div class="chips"><span>React</span><span>Angular</span><span>Express</span><span>MySQL</span><span>MongoDB</span><span>Socket.io</span><span>Firebase</span></div>
+      </article>
+
+      <article class="card job reveal-card">
+        <div class="job-top">
+          <div><h3>Software Development Engineer</h3><div class="co">Abacus Consulting</div></div>
+          <div class="when mono">Sep 2016 — Mar 2017</div>
+        </div>
+        <ul>
+          <li>Developed features using <b>PHP, Java and Python</b>.</li>
+          <li>Created a <b>sentiment analysis algorithm</b> for feedback and implemented a part-of-speech tagger in Java.</li>
+        </ul>
+        <div class="chips"><span>PHP</span><span>Java</span><span>Python</span><span>REST APIs</span><span>NLP</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MASTERY -->
+<section class="sec wrap" id="stack">
+  <div class="sec-head">
+    <div><div class="sec-label mono">10 / Mastery</div><h2 class="h2 split">Core <span class="out">Mastery.</span></h2></div>
+    <p>The tools I reach for to take a product from idea to production.</p>
+  </div>
+  <div class="mastery">
+    <div class="card m-card tilt reveal-card"><div><div class="tag mono"><span>Frontend</span><em>01</em></div><h3>Interfaces that scale</h3></div><div class="m-list"><span>Vue.js</span><span>Nuxt.js</span><span>React</span><span>TypeScript</span><span>Pinia / Vuex</span><span>Angular</span><span>SASS</span></div><div class="big">FE</div></div>
+    <div class="card m-card tilt reveal-card"><div><div class="tag mono"><span>Backend</span><em>02</em></div><h3>APIs &amp; real-time</h3></div><div class="m-list"><span>Node.js</span><span>Express</span><span>REST APIs</span><span>JWT Auth</span><span>Socket.io</span><span>Kraken.js</span></div><div class="big">BE</div></div>
+    <div class="card m-card tilt reveal-card"><div><div class="tag mono"><span>Data</span><em>03</em></div><h3>Databases</h3></div><div class="m-list"><span>MySQL</span><span>MongoDB</span><span>Sequelize</span><span>Mongoose</span><span>Firebase</span></div><div class="big">DB</div></div>
+    <div class="card m-card wide tilt reveal-card"><div><div class="tag mono"><span>DevOps</span><em>04</em></div><h3>Ship it, reliably</h3></div><div class="m-list"><span>Docker</span><span>AWS</span><span>Jenkins</span><span>CI/CD</span><span>Rundeck</span><span>DigitalOcean</span><span>NodeGit</span></div><div class="big">OPS</div></div>
+    <div class="card m-card wide tilt reveal-card"><div><div class="tag mono"><span>Quality</span><em>05</em></div><h3>Testing &amp; AI-assisted dev</h3></div><div class="m-list"><span>Playwright</span><span>Jest</span><span>Cypress</span><span>Code Reviews</span><span>Cursor AI Skills</span><span>Agile</span></div><div class="big">QA</div></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-label mono">11 / Selected Work</div><h2 class="h2 split">Featured<br><span class="out">Projects.</span></h2></div>
+      <p>Products I built end-to-end — web apps, CMS dashboards and the APIs behind native mobile apps.</p>
+    </div>
+  </div>
+  <div class="hz">
+    <div class="hz-track">
+      <article class="proj" data-cursor="view"><div class="proj-media"><span class="proj-idx">01</span><img src="assets/projects/kuks.webp" alt="Kuks app" loading="lazy"></div>
+        <div class="proj-info"><div><h3>Kuks</h3><p>Restaurant discovery, table reservations and food ordering — app, restaurant CMS and super-admin dashboard.</p><div class="stack"><span>React</span><span>Redux</span><span>Node</span><span>MySQL</span></div></div><div class="meta mono">OneByte<br>2017–18</div></div></article>
+      <article class="proj" data-cursor="view"><div class="proj-media"><span class="proj-idx">02</span><img src="assets/projects/mrscan.webp" alt="Mr.Scan app" loading="lazy"></div>
+        <div class="proj-info"><div><h3>Mr.Scan</h3><p>Highly dynamic reservation &amp; ordering platform with dine-in pre-orders and a CMS that reshapes the app.</p><div class="stack"><span>Angular</span><span>Kraken.js</span><span>Express</span><span>MySQL</span></div></div><div class="meta mono">OneByte<br>2017–18</div></div></article>
+      <article class="proj" data-cursor="view"><div class="proj-media"><span class="proj-idx">03</span><img src="assets/projects/gharpar.webp" alt="GharPar" loading="lazy"></div>
+        <div class="proj-info"><div><h3>GharPar</h3><p>Beautician booking system. I was lead developer on this startup, later praised by Facebook's VP.</p><div class="stack"><span>Lead Developer</span></div></div><div class="meta mono">OneByte<br>2017–18</div></div></article>
+      <article class="proj" data-cursor="view"><div class="proj-media"><span class="proj-idx">04</span><img src="assets/projects/adqore.webp" alt="Adqore" loading="lazy"></div>
+        <div class="proj-info"><div><h3>Adqore</h3><p>Advertising campaign platform.</p><div class="stack"><span>Full Stack JS</span></div></div><div class="meta mono">Client work</div></div></article>
+      <article class="proj" data-cursor="view"><div class="proj-media"><span class="proj-idx">05</span><img src="assets/projects/packages.webp" alt="Packages Mall" loading="lazy"></div>
+        <div class="proj-info"><div><h3>Packages Mall</h3><p>Mall app with its own content management system.</p><div class="stack"><span>App</span><span>CMS</span></div></div><div class="meta mono">Client work</div></div></article>
+      <article class="proj" data-cursor="view"><div class="proj-media"><span class="proj-idx">06</span><img src="assets/projects/vots.webp" alt="Virtual Order Taking System" loading="lazy"></div>
+        <div class="proj-info"><div><h3>Virtual Order Taking</h3><p>Restaurant ordering system — final-year project at GCU Lahore.</p><div class="stack"><span>FYP</span><span>Full Stack</span></div></div><div class="meta mono">GCU<br>2017</div></div></article>
+      <article class="proj" data-cursor="view"><div class="proj-media"><span class="proj-idx">07</span><img src="assets/projects/chatbot.webp" alt="ChatBot" loading="lazy"></div>
+        <div class="proj-info"><div><h3>ChatBot</h3><p>Conversation bot, being ported to JavaScript.</p><div class="stack"><span>NLP</span><span>JavaScript</span></div></div><div class="meta mono">Side project</div></div></article>
+      <div class="proj-end"><h3>Got a product<br>to <span style="color:var(--acc)">scale?</span></h3><a href="#contact" class="btn magnetic" data-cursor="hover" style="width:max-content">Start a conversation <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- OSS + ACHIEVEMENTS -->
+<section class="sec wrap">
+  <div class="sec-head">
+    <div><div class="sec-label mono">12 / Recognition</div><h2 class="h2 split">Open Source<br>&amp; <span class="out">Wins.</span></h2></div>
+    <p>Packages published to npm and milestones along the way.</p>
+  </div>
+  <div class="duo">
+    <div class="card oss reveal-card">
+      <div class="tag mono"><span>npm packages</span><em>Open source</em></div>
+      <a class="row" href="https://www.npmjs.com/package/field-authentication-manager" target="_blank" rel="noopener" data-cursor="hover"><div><h4>Field Authentication Manager</h4><p>Validates incoming requests against the validators you apply.</p></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="https://www.npmjs.com/package/customize-response-appender" target="_blank" rel="noopener" data-cursor="hover"><div><h4>Customize Response Appender</h4><p>Appends custom response methods onto Express <code>res</code>.</p></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="https://www.npmjs.com/package/generator-varnode" target="_blank" rel="noopener" data-cursor="hover"><div><h4>Generator Varnode</h4><p>Yeoman generator: Express + KrakenJS, Mongoose/Sequelize, Angular or React.</p></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="card ach reveal-card">
+      <div class="tag mono"><span>Achievements</span><em>Highlights</em></div>
+      <div class="row"><span class="yr">2026</span><div><h4>Co-led Nuxt 4 migration</h4><p>Reference implementation + AI skills for a 7–8 engineer team.</p></div></div>
+      <div class="row"><span class="yr">2021</span><div><h4>2nd Place — Vroozi Hackathon</h4><p>Live document grid with in-document search via Playwright.</p></div></div>
+      <div class="row"><span class="yr">2020</span><div><h4>Vroozi PWA</h4><p>Progressive Web App built during a hackathon event.</p></div></div>
+      <div class="row"><span class="yr">2019</span><div><h4>Kraken.js &amp; Angular upgrade</h4><p>Restructured the Node.js project; moved AngularJS to modern Angular.</p></div></div>
+    </div>
+  </div>
+  <div class="edu">
+    <div class="card reveal-card"><div class="mono yr">2013 — 2017</div><h4>BS Computer Science</h4><p>Government College University, Lahore</p></div>
+    <div class="card reveal-card"><div class="mono yr">Languages</div><h4>English &amp; Urdu</h4><p>Comfortable with distributed, cross-timezone teams.</p></div>
+    <div class="card reveal-card"><div class="mono yr">Beyond code</div><h4>Cricket · Gym · Travel</h4><p>Recharging so the next sprint ships clean.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact wrap" id="contact">
+  <div class="sec-label mono">13 / Contact</div>
+  <h2 class="mega"><span class="line"><span>Let's build</span></span><span class="line"><span class="out">something</span></span><span class="line"><span style="color:var(--acc)">great.</span></span></h2>
+  <a class="mail magnetic" href="mailto:sajjad.ali5112@gmail.com" data-cursor="hover">sajjad.ali5112@gmail.com <svg style="width:.8em;height:.8em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <div class="contact-meta">
+    <a href="https://www.linkedin.com/in/iamsajjadali/" target="_blank" rel="noopener" class="btn ghost magnetic" data-cursor="hover">LinkedIn</a>
+    <a href="https://github.com/isajjadali" target="_blank" rel="noopener" class="btn ghost magnetic" data-cursor="hover">GitHub</a>
+    <a href="https://twitter.com/isajjadali" target="_blank" rel="noopener" class="btn ghost magnetic" data-cursor="hover">X / Twitter</a>
+    <a href="https://www.instagram.com/im_sajjadali/" target="_blank" rel="noopener" class="btn ghost magnetic" data-cursor="hover">Instagram</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="foot mono">
+    <span>© <span id="yr">2026</span> Sajjad Ali</span>
+    <span>Senior Full Stack Engineer · Lahore</span>
+    <a href="#top" data-cursor="hover">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Fallback: if GSAP failed to load, just show everything
+  if(!window.gsap){document.querySelector('.loader').remove();document.querySelector('.loader-panel').remove();return;}
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Clock (Lahore)
+  const clk=document.getElementById('clock');
+  const tick=()=>{clk.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Asia/Karachi'}).format(new Date())+' PKT'};
+  tick();setInterval(tick,1000);
+
+  // Marquee content
+  const words=['Vue.js','Nuxt','React','Node.js','TypeScript','Express','Docker','AWS','MongoDB','MySQL'];
+  const star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
+  const fill=(el,list)=>{let h='';for(let k=0;k<2;k++)list.forEach(w=>h+=`<div class="mq-item">${w}${star}</div>`);el.innerHTML=h;};
+  fill(document.querySelector('.mq1'),words);
+  fill(document.querySelector('.mq2'),['Architecture','Migrations','CI/CD','Mentorship','REST APIs','Real-time','Testing','Performance']);
+
+  // Smooth scroll
+  let lenis=null;
+  if(!reduce){
+    lenis=new Lenis({duration:1.15,smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+      const id=a.getAttribute('href'); if(id.length<2&&id!=='#')return;
+      const t=id==='#top'?0:document.querySelector(id); if(t===null)return;
+      e.preventDefault(); lenis.scrollTo(t,{offset:id==='#top'?0:-20,duration:1.6});
+    }));
+    lenis.stop();
+  }
+
+  // Split helpers
+  const wrapWords=el=>{ // keep inner spans, split text nodes to words
+    const walk=n=>{[...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){const f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return;}
+          const s=document.createElement('span');s.className='w';s.textContent=p;f.appendChild(s);});
+        c.replaceWith(f);}
+      else if(c.nodeType===1&&!c.classList.contains('w'))walk(c);});};
+    walk(el);return el.querySelectorAll('.w');
+  };
+
+  // Section headings: wrap each line (split by <br>) for mask reveal
+  document.querySelectorAll('.h2.split').forEach(h=>{
+    const parts=h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML=parts.map(p=>`<span class="split-line"><span>${p}</span></span>`).join('');
+  });
+
+  // ---------- FIT big headings to their box ----------
+  function fitHeads(){
+    document.documentElement.classList.add('measuring');
+    document.querySelectorAll('.h1,.h2,.mega').forEach(el=>{
+      el.style.fontSize='';
+      let fs=parseFloat(getComputedStyle(el).fontSize);
+      const lines=el.querySelectorAll('.line,.split-line');
+      const over=()=>[...lines].some(l=>l.scrollWidth>l.clientWidth+1);
+      let n=0; while(over()&&fs>18&&n++<60){fs*=0.96;el.style.fontSize=fs+'px';}
+    });
+    document.documentElement.classList.remove('measuring');
+  }
+  fitHeads();
+  document.fonts&&document.fonts.ready.then(()=>{fitHeads();ScrollTrigger.refresh();});
+  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fitHeads();ScrollTrigger.refresh();},150);});
+
+  // ---------- PRELOADER ----------
+  const tl=gsap.timeline({defaults:{ease:'power4.out'}});
+  const count={v:0};const ce=document.querySelector('.loader-count');
+  tl.to('.loader-name span',{y:0,duration:1.1,stagger:.08})
+    .to(count,{v:100,duration:reduce?.2:1.8,ease:'power2.inOut',onUpdate:()=>ce.textContent=Math.round(count.v)},0.1)
+    .to('.loader-bar',{scaleX:1,duration:reduce?.2:1.8,ease:'power2.inOut'},0.1)
+    .to('.loader-name span',{y:'-110%',duration:.7,stagger:.05,ease:'power3.in'})
+    .to('.loader-panel',{y:0,duration:.6,ease:'power3.inOut'},'-=.35')
+    .set('.loader',{display:'none'})
+    .to('.loader-panel',{y:'-100%',duration:.8,ease:'power3.inOut'})
+    .add(intro,'-=.55');
+
+  function intro(){
+    if(lenis)lenis.start();
+    const it=gsap.timeline({defaults:{ease:'expo.out'}});
+    it.from('.nav > *',{y:-40,opacity:0,duration:1,stagger:.08})
+      .from('.hero .card',{y:80,opacity:0,scale:.96,duration:1.3,stagger:.06},0)
+      .from('.h1 .line > span',{yPercent:110,rotate:4,duration:1.4,stagger:.1},.15)
+      .from('.status',{opacity:0,x:-20,duration:1},.4)
+      .from('.hero-foot > *',{y:30,opacity:0,duration:1,stagger:.1},.5)
+      .from('.id-img img',{scale:1.5,duration:2},.1)
+      .from('.chip',{y:20,opacity:0,duration:.8,stagger:.03},.6);
+    // hero counters
+    document.querySelectorAll('.hero .count').forEach(c=>{
+      const o={v:0};gsap.to(o,{v:+c.dataset.to,duration:2.2,delay:.6,ease:'power3.out',onUpdate:()=>c.textContent=Math.round(o.v)});
+    });
+  }
+
+  // ---------- CURSOR ----------
+  if(fine){
+    const cur=document.querySelector('.cursor'),dot=document.querySelector('.cursor-dot'),glow=document.querySelector('.glow');
+    const xTo=gsap.quickTo(cur,'x',{duration:.5,ease:'power3'}),yTo=gsap.quickTo(cur,'y',{duration:.5,ease:'power3'});
+    const dX=gsap.quickTo(dot,'x',{duration:.08}),dY=gsap.quickTo(dot,'y',{duration:.08});
+    const gX=gsap.quickTo(glow,'x',{duration:2.2,ease:'power2'}),gY=gsap.quickTo(glow,'y',{duration:2.2,ease:'power2'});
+    addEventListener('mousemove',e=>{xTo(e.clientX);yTo(e.clientY);dX(e.clientX);dY(e.clientY);gX(e.clientX);gY(e.clientY);});
+    document.querySelectorAll('a,button,[data-cursor]').forEach(el=>{
+      el.addEventListener('mouseenter',()=>cur.classList.add(el.dataset.cursor==='view'?'view':'hover'));
+      el.addEventListener('mouseleave',()=>cur.classList.remove('view','hover'));
+    });
+    // magnetic
+    document.querySelectorAll('.magnetic').forEach(el=>{
+      const mx=gsap.quickTo(el,'x',{duration:.6,ease:'elastic.out(1,.4)'}),my=gsap.quickTo(el,'y',{duration:.6,ease:'elastic.out(1,.4)'});
+      el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();mx((e.clientX-r.left-r.width/2)*.35);my((e.clientY-r.top-r.height/2)*.35);});
+      el.addEventListener('mouseleave',()=>{mx(0);my(0);});
+    });
+    // spotlight cards
+    document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+    // tilt
+    document.querySelectorAll('.tilt').forEach(c=>{
+      const rx=gsap.quickTo(c,'rotationX',{duration:.6,ease:'power3'}),ry=gsap.quickTo(c,'rotationY',{duration:.6,ease:'power3'});
+      gsap.set(c,{transformPerspective:900});
+      c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*10);rx(-((e.clientY-r.top)/r.height-.5)*10);});
+      c.addEventListener('mouseleave',()=>{rx(0);ry(0);});
+    });
+  }else{document.querySelector('.glow').style.display='none';}
+
+  // ---------- NAV hide on scroll + progress ----------
+  const nav=document.querySelector('.nav');
+  ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{
+    nav.classList.toggle('hide',s.direction===1&&s.scroll()>400);
+    gsap.set('.progress',{scaleX:s.progress});
+  }});
+
+  if(reduce) return;
+
+  // ---------- MARQUEE (scroll-velocity aware) ----------
+  const mqs=[{el:document.querySelector('.mq1'),dir:-1,sp:60},{el:document.querySelector('.mq2'),dir:1,sp:40}];
+  mqs.forEach(m=>{m.x=m.dir===1?-m.el.scrollWidth/2:0;});
+  let vel=0;
+  ScrollTrigger.create({onUpdate:s=>{vel=gsap.utils.clamp(-30,30,s.getVelocity()/100);}});
+  gsap.ticker.add((t,dt)=>{
+    vel*=0.92;
+    mqs.forEach(m=>{const half=m.el.scrollWidth/2;
+      m.x+=m.dir*(m.sp*(dt/1000))*(1+Math.abs(vel));
+      if(m.x<=-half)m.x+=half; if(m.x>0)m.x-=half;
+      m.el.style.transform=`translate3d(${m.x}px,0,0) skewX(${-vel*.4}deg)`;});
+  });
+
+  // ---------- SECTION HEADINGS ----------
+  document.querySelectorAll('.h2.split').forEach(h=>{
+    gsap.from(h.querySelectorAll('.split-line > span'),{yPercent:115,rotate:3,duration:1.3,ease:'expo.out',stagger:.1,
+      scrollTrigger:{trigger:h,start:'top 85%'}});
+  });
+  gsap.utils.toArray('.sec-label').forEach(l=>gsap.from(l,{opacity:0,x:-30,duration:1,ease:'expo.out',scrollTrigger:{trigger:l,start:'top 90%'}}));
+  gsap.utils.toArray('.sec-head p').forEach(p=>gsap.from(p,{opacity:0,y:30,duration:1,ease:'expo.out',scrollTrigger:{trigger:p,start:'top 90%'}}));
+
+  // ---------- CARDS reveal (outside hero) ----------
+  ScrollTrigger.batch('section:not(.hero) .reveal-card',{start:'top 88%',
+    onEnter:b=>gsap.fromTo(b,{y:70,opacity:0,clipPath:'inset(12% 0% 0% 0% round 22px)'},{y:0,opacity:1,clipPath:'inset(0% 0% 0% 0% round 22px)',duration:1.2,ease:'expo.out',stagger:.1,overwrite:true})});
+  gsap.set('section:not(.hero) .reveal-card',{opacity:0});
+
+  // hero portrait parallax
+  gsap.to('.par-img',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.c-id',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.h1',{yPercent:-18,opacity:.25,ease:'none',scrollTrigger:{trigger:'.c-concept',start:'top top',end:'bottom top',scrub:true}});
+
+  // ---------- ABOUT word highlight ----------
+  const aw=wrapWords(document.getElementById('aboutTxt'));
+  gsap.to(aw,{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#aboutTxt',start:'top 80%',end:'bottom 45%',scrub:1}});
+
+  // ---------- EXPERIENCE ----------
+  gsap.to('.tl-fill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'.timeline',start:'top 70%',end:'bottom 70%',scrub:.6}});
+  gsap.utils.toArray('.job li').forEach(li=>gsap.from(li,{opacity:0,x:-20,duration:.8,ease:'power3.out',scrollTrigger:{trigger:li,start:'top 92%'}}));
+  const ey=document.querySelector('.exp-years .count');
+  ScrollTrigger.create({trigger:'.exp',start:'top 75%',once:true,onEnter:()=>{const o={v:0};gsap.to(o,{v:8,duration:2,ease:'power3.out',onUpdate:()=>ey.textContent=Math.round(o.v)});}});
+
+  // ---------- MASTERY chips stagger ----------
+  gsap.utils.toArray('.m-card').forEach(c=>gsap.from(c.querySelectorAll('.m-list span'),{opacity:0,y:16,scale:.9,duration:.6,stagger:.04,ease:'back.out(2)',scrollTrigger:{trigger:c,start:'top 80%'}}));
+  gsap.utils.toArray('.m-card .big').forEach(b=>gsap.fromTo(b,{y:60},{y:-30,ease:'none',scrollTrigger:{trigger:b.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+
+  // ---------- PROJECTS horizontal pin ----------
+  const mm=gsap.matchMedia();
+  mm.add('(min-width: 901px)',()=>{
+    const track=document.querySelector('.hz-track');
+    const dist=()=>track.scrollWidth-innerWidth;
+    const tw=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.hz',start:'center center',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+    gsap.utils.toArray('.proj').forEach(p=>{
+      const img=p.querySelector('img');
+      gsap.fromTo(img,{xPercent:-12},{xPercent:0,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+      gsap.from(p,{y:120,rotate:3,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left 95%'}});
+    });
+  });
+  mm.add('(max-width: 900px)',()=>{
+    gsap.utils.toArray('.proj').forEach(p=>gsap.from(p,{y:60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:p,start:'top 88%'}}));
+  });
+
+  // ---------- ROWS ----------
+  gsap.utils.toArray('.row').forEach(r=>gsap.from(r,{opacity:0,y:24,duration:.8,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 92%'}}));
+
+  // ---------- CONTACT ----------
+  gsap.from('.mega .line > span',{yPercent:110,duration:1.4,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.mega',start:'top 80%'}});
+  gsap.from('.mail',{scale:.7,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.mail',start:'top 92%'}});
+  gsap.from('.contact-meta > *',{y:30,opacity:0,duration:.8,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'.contact-meta',start:'top 95%'}});
+  gsap.to('.mega .out',{x:()=>innerWidth*.06,ease:'none',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'bottom top',scrub:true}});
+
+  addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
 </html>
